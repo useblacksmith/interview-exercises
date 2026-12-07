@@ -78,6 +78,12 @@ jobs:
           DATABASE_URL: postgresql://acme:acme@localhost:55432/acme_test
           INTEGRATION_WORKERS: auto
           APP_DB_POOL_SIZE: 4
+      - name: Hold VM for SSH debugging
+        if: failure()
+        run: |
+          echo "Job failed. Holding the VM for 30 minutes."
+          echo "Connection info is in the Setup runner step."
+          sleep 1800
 
   docker-build:
     name: Docker build (${{ matrix.platform }})
